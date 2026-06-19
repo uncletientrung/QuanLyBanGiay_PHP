@@ -11,7 +11,7 @@ Hệ thống quản lý bán giày trực tuyến được xây dựng bằng PH
 
 ## Thành viên & Đóng góp
 | Thành viên | MSSV | Vai trò |
-|----|------|--------|----------|
+|----|------|--------|
 | <img src="https://media.giphy.com/media/WUlplcMpOCEmTGBtBW/giphy.gif" width="25"> Nguyễn Tiến Trung | 3123410396 | Nhóm trưởng |
 | <img src="https://media.giphy.com/media/WUlplcMpOCEmTGBtBW/giphy.gif" width="25"> Nguyễn Minh Thuận | 3123410365 | Thành viên |
 | <img src="https://media.giphy.com/media/WUlplcMpOCEmTGBtBW/giphy.gif" width="25"> Trương Minh Vũ | 3123410437 | Thành viên |
