@@ -5,9 +5,8 @@
 - [Tài khoản sử dụng](#tài-khoản-admin)
 - [Giao diện hệ thống](#giao-diện)
 
-Hệ thống quản lý bán giày trực tuyến được xây dựng bằng PHP thuần bao gồm giao diện mua và quản lý sản phẩm.
 
-# Đồ án môn lập trình C#  <img src="https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExa2NvMDl5eDh0Nzk1aHI5bDEwMjBwZTNrYms4M2plOW1zOXk5NnQzMiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/u1WhXLjwgcXpHJBMRM/giphy.gif" width="50">
+# Đồ án môn lập trình và ứng dụng nâng cao  <img src="https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExa2NvMDl5eDh0Nzk1aHI5bDEwMjBwZTNrYms4M2plOW1zOXk5NnQzMiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/u1WhXLjwgcXpHJBMRM/giphy.gif" width="50">
 
 ## Thành viên & Đóng góp
 | Thành viên | MSSV | Vai trò |
