@@ -1,6 +1,51 @@
 let table;
 let gioitinh = []; //filter gioi tinh
 let trangthai = []; //filter trangthai
+
+// Hỏi xác nhận rồi mới xóa, dùng chung cho nút xóa từng dòng và xóa nhiều sản phẩm
+function confirmDeleteProducts(ids, onDeleted) {
+    let text = `Bạn sắp xóa ${ids.length} sản phẩm đã chọn.`;
+    if (ids.length === 1) {
+        const product = table.rows().data().toArray().find(p => p.masp == ids[0]);
+        text = `Bạn sắp xóa SP-${ids[0]}${product ? ' - ' + product.tensp : ''}.`;
+    }
+
+    Swal.fire({
+        title: 'Xác nhận xóa sản phẩm?',
+        text: text + ' Hành động này không thể hoàn tác',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#d33',
+        cancelButtonColor: '#3085d6',
+        confirmButtonText: 'Xác nhận',
+        cancelButtonText: 'Hủy'
+    }).then((result) => {
+        if (!result.isConfirmed) return;
+        $.ajax({
+            url: './products/delete',
+            method: 'POST',
+            data: { ids: ids },
+            dataType: 'json',
+            success: function (response) {
+                if (response.status === 'success') {
+                    Dashmix.helpers('jq-notify', {
+                        type: 'success',
+                        icon: 'fa fa-check me-1',
+                        message: response.message
+                    });
+                    if (onDeleted) onDeleted();
+                    table.ajax.reload(null, false);
+                } else {
+                    Swal.fire('Lỗi!', response.message, 'error');
+                }
+            },
+            error: function () {
+                Swal.fire('Lỗi!', 'Đã xảy ra lỗi hệ thống.', 'error');
+            }
+        });
+    });
+}
+
 Dashmix.onLoad(() =>
     class {
         static initDataTables() {
@@ -200,13 +245,7 @@ Dashmix.onLoad(() =>
             table.column(0).visible(false);
 
             $("#sp-table").on('click', '.fast-delete', function () {
-                const arr = []
-                const data = $(this).data();
-                arr.push(data.id);
-                $.post("./products/delete", { ids: arr })
-                $.post("./products/delete", { ids: arr }, function(response) {
-                        table.ajax.reload(null, false);                       
-                });
+                confirmDeleteProducts([$(this).data('id')]);
             });
         }
 
@@ -439,9 +478,13 @@ Dashmix.onLoad(() =>
                 $("#status-dropdown").text($(this).text());
             });
 
-            $("#delete-button").on('click', function () {
-                if (ids_arr.length != 0) $.post("./products/delete", { ids: ids_arr });
-                table.ajax.reload();
+            $("#delete-button").on('click', '.btn', function () {
+                if (ids_arr.length == 0) return;
+                confirmDeleteProducts(ids_arr, function () {
+                    ids_arr = [];
+                    $("#check-all").prop('checked', false);
+                    toggleUI(ids_arr);
+                });
             });
 
             function toggleUI(arr) {

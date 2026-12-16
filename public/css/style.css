@@ -867,6 +867,19 @@
   background: #0b2a5b;
   color: white;
 }
+/* Nút tìm kiếm nâng cao */
+.btn-advanced {
+  padding: 15px 20px;
+}
+.btn-advanced:focus {
+  box-shadow: none;
+}
+.btn-advanced .advanced-arrow {
+  transition: transform 0.3s;
+}
+.btn-advanced[aria-expanded="true"] .advanced-arrow {
+  transform: rotate(180deg);
+}
 /*** Single Page End ***/
 
 /*** Footer Start ***/

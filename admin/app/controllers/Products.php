@@ -31,6 +31,8 @@ class Products extends Controller
                 "datatables" => 1,
                 "ionrangeslider" => 1,
                 "select2" => 1,
+                "sweetalert2" => 1,
+                "notify" => 1,
             ],
             "Script" => "products"
         ]);
@@ -109,15 +111,15 @@ class Products extends Controller
                 $successCount = 0;
                 foreach ($ids as $id) {
                     if ($this->productsModel->hasDependencies($id)) { 
-                        $this->productsModel->changeStatus($id);
-                        $successCount++;
+                        $success = $this->productsModel->changeStatus($id);
                     } else {
-                        $this->productsModel->deleteById($id);
+                        $success = $this->productsModel->deleteById($id);
                     }
+                    if ($success) $successCount++;
                 }
 
                 if ($successCount > 0) {
-                    echo json_encode(['status' => 'success', 'message' => "Thay đổi $successCount dòng trong sản phẩm"]);
+                    echo json_encode(['status' => 'success', 'message' => "Đã xóa $successCount sản phẩm"]);
                 } else {
                     echo json_encode(['status' => 'error', 'message' => 'Thất bại']);
                 }
@@ -151,7 +153,7 @@ class Products extends Controller
     public function addNewSize() {
         if(isset($_POST['data'])) {
             $data = $_POST['data'];
-            $oldId = $_POST['oldId'];
+            $oldId = $_POST['oldId'] ?? [];
             $success = $this->productsModel->addNewSize($data, $oldId);
             echo json_encode(['status' => $success ? 'success' : 'error']);
             exit();

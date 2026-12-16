@@ -412,9 +412,10 @@ class SanPhamModel
         $where = [];
         $params = [];
 
-        // tìm theo tên
+        // tìm theo tên hoặc mô tả (phải giống getFiltered để phân trang đúng)
         if (!empty($filters['q'])) {
-            $where[] = "tensp LIKE ?";
+            $where[] = "(tensp LIKE ? OR motasp LIKE ?)";
+            $params[] = '%' . $filters['q'] . '%';
             $params[] = '%' . $filters['q'] . '%';
         }
 

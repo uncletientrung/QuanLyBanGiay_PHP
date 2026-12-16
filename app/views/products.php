@@ -1,3 +1,7 @@
+<?php
+// Số tiêu chí nâng cao đang chọn: có thì mở sẵn khung tìm kiếm nâng cao
+$soLocNangCao = count($filters['loai']) + count($filters['gioitinh']) + count($filters['mau']);
+?>
 <!-- Single Page Header start -->
 <div class="container-fluid page-header py-5">
   <h1 class="text-center text-white display-6">Danh sách sản phẩm</h1>
@@ -35,7 +39,21 @@
                 </button>
               </div>
             </div>
-            <div class="col-6"></div>
+            <div class="col-xl-6">
+              <button
+                type="button"
+                id="btn-advanced"
+                class="btn btn-filter-reset btn-advanced"
+                data-bs-toggle="collapse"
+                data-bs-target="#advanced-search"
+                aria-controls="advanced-search"
+                aria-expanded="<?= $soLocNangCao ? 'true' : 'false' ?>"
+              >
+                <i class="fas fa-sliders-h me-2"></i>Tìm kiếm nâng cao
+                <span id="advanced-count" class="badge bg-danger ms-1 <?= $soLocNangCao ? '' : 'd-none' ?>"><?= $soLocNangCao ?></span>
+                <i class="fas fa-chevron-down ms-2 advanced-arrow"></i>
+              </button>
+            </div>
 
             <!-- Sắp xếp -->
             <div class="col-xl-3">
@@ -53,31 +71,69 @@
             </div>
           </div>
 
-          <div class="row g-4">
-            <div class="col-lg-3">
-              <div class="row g-2">  
+          <!-- Khung tìm kiếm nâng cao: loại, giới tính, màu sắc -->
+          <div class="collapse <?= $soLocNangCao ? 'show' : '' ?>" id="advanced-search">
+            <div class="bg-white border border-2 rounded p-3 mb-4 shadow-sm">
+              <div class="row g-4">
+                <div class="col-sm-6 col-lg-3">
+                  <h5 class="mb-3 pb-2 border-bottom border-navy">Loại giày</h5>
+                  <?php foreach ($listLoai as $loai): ?>
+                    <div class="mb-2">
+                      <input
+                        type="checkbox"
+                        class="me-2 form-check-input-custom"
+                        id="loai-<?= $loai['maloai'] ?>"
+                        name="loai[]"
+                        value="<?= $loai['maloai'] ?>"
+                        <?= in_array($loai['maloai'], $filters['loai']) ? 'checked' : '' ?>
+                      >
+                      <label for="loai-<?= $loai['maloai'] ?>" class="form-check-label"><?= htmlspecialchars($loai['tenloai']) ?></label>
+                    </div>
+                  <?php endforeach; ?>
+                </div>
 
-<!--               
-                <div class="col-lg-12">
-                  <div class="bg-white border border-2 rounded p-3 mb-2 shadow-sm">  
-                    <h4 class="mb-2 pb-2 border-bottom border-navy">Loại giày</h4>
-                    <?php foreach($listLoai as $loai): ?>
-                      <div class="mb-2">
+                <div class="col-sm-6 col-lg-2">
+                  <h5 class="mb-3 pb-2 border-bottom border-navy">Giới tính</h5>
+                  <?php foreach (['nam' => 'Nam', 'nu' => 'Nữ'] as $key => $label): ?>
+                    <div class="mb-2">
+                      <input
+                        type="checkbox"
+                        class="me-2 form-check-input-custom"
+                        id="gioitinh-<?= $key ?>"
+                        name="gioitinh[]"
+                        value="<?= $key ?>"
+                        <?= in_array($key, $filters['gioitinh']) ? 'checked' : '' ?>
+                      >
+                      <label for="gioitinh-<?= $key ?>" class="form-check-label"><?= $label ?></label>
+                    </div>
+                  <?php endforeach; ?>
+                </div>
+
+                <div class="col-lg-7">
+                  <h5 class="mb-3 pb-2 border-bottom border-navy">Màu sắc</h5>
+                  <div class="row g-0 ps-1 color-list-scroll">
+                    <?php foreach ($listMauSac as $mau): ?>
+                      <div class="col-6 col-md-4 mb-2">
                         <input
                           type="checkbox"
                           class="me-2 form-check-input-custom"
-                          id="loai-<?= $loai['maloai'] ?>"
-                          name="loai[]"
-                          value="<?= $loai['maloai'] ?>"
-                          <?= in_array($loai['maloai'], $filters['loai'] ?? []) ? 'checked' : '' ?>
+                          id="mau-<?= $mau['mamau'] ?>"
+                          name="mau[]"
+                          value="<?= $mau['mamau'] ?>"
+                          <?= in_array($mau['mamau'], $filters['mau']) ? 'checked' : '' ?>
                         >
-                        <label for="loai-<?= $loai['maloai'] ?>" class="form-check-label">
-                          <?= htmlspecialchars($loai['tenloai']) ?>
-                        </label>
+                        <label for="mau-<?= $mau['mamau'] ?>" class="form-check-label"><?= htmlspecialchars($mau['tenmau']) ?></label>
                       </div>
                     <?php endforeach; ?>
                   </div>
-                </div> -->
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row g-4">
+            <div class="col-lg-3">
+              <div class="row g-2">  
 
                 <!-- Khung Thương hiệu -->
                 <div class="col-lg-12">
@@ -130,59 +186,6 @@
                     <?php endforeach; ?>
                   </div>
                 </div>
-
-              
-                <!-- <div class="col-lg-12">
-                  <div class="bg-white border border-2 rounded p-3 mb-2 shadow-sm">  
-                    <h4 class="mb-2 pb-2 border-bottom border-navy">Màu sắc</h4>
-                    <div class="color-list-scroll">
-                      <?php foreach($listMauSac as $mau): ?>
-                        <div class="mb-2">
-                          <input
-                            type="checkbox"
-                            class="me-2 color-checkbox form-check-input-custom"
-                            id="mau-<?= $mau['mamau'] ?>"
-                            name="mau[]"
-                            value="<?= $mau['mamau'] ?>"
-                            <?= in_array($mau['mamau'], $filters['mau'] ?? []) ? 'checked' : '' ?>
-                          >
-                          <label for="mau-<?= $mau['mamau'] ?>" class="form-check-label">
-                            <?= htmlspecialchars($mau['tenmau']) ?>
-                          </label>
-                        </div>
-                      <?php endforeach; ?>
-                    </div>
-                  </div>
-                </div> -->
-
-<!--                
-                <div class="col-lg-12">
-                  <div class="bg-white border border-2 rounded p-3 mb-2 shadow-sm">  
-                    <h4 class="mb-2 pb-2 border-bottom border-navy">Giới tính</h4>
-                    <div class="mb-2">
-                      <input
-                        type="checkbox"
-                        class="me-2 gender-checkbox form-check-input-custom"
-                        id="gioitinh-nam"
-                        name="gioitinh[]"
-                        value="nam"
-                        <?= in_array('nam', (array)($_GET['gioitinh'] ?? [])) ? 'checked' : '' ?>
-                      >
-                      <label for="gioitinh-nam" class="form-check-label">Nam</label>
-                    </div>
-                    <div class="mb-2">
-                      <input
-                        type="checkbox"
-                        class="me-2 gender-checkbox form-check-input-custom"
-                        id="gioitinh-nu"
-                        name="gioitinh[]"
-                        value="nu"
-                        <?= in_array('nu', (array)($_GET['gioitinh'] ?? [])) ? 'checked' : '' ?>
-                      >
-                      <label for="gioitinh-nu" class="form-check-label">Nữ</label>
-                    </div>
-                  </div>
-                </div> -->
 
                 <!-- Nút xóa bộ lọc -->
                 <div class="col-lg-12">
@@ -300,8 +303,17 @@ document.addEventListener('DOMContentLoaded', function () {
     // CSS transition cho grid
     grid.style.transition = 'opacity 0.25s ease';
 
+    // Hiện số tiêu chí nâng cao đang chọn trên nút, để biết vẫn đang lọc khi khung đã đóng
+    function updateAdvancedCount() {
+        const count = form.querySelectorAll('#advanced-search input:checked').length;
+        const badge = document.getElementById('advanced-count');
+        badge.textContent = count;
+        badge.classList.toggle('d-none', count === 0);
+    }
+
     // Gọi AJAX lấy sản phẩm
     function fetchProducts(page = 1) {
+        updateAdvancedCount();
         const params = new URLSearchParams(new FormData(form));
         params.set('page', page);
         params.delete('url');
@@ -431,4 +443,4 @@ document.addEventListener('DOMContentLoaded', function () {
     // Load lần đầu
     fetchProducts(<?= $page ?>);
 });
-</script>
+</script>

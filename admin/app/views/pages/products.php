@@ -1,5 +1,6 @@
 <?php $dm->get_css('js/plugins/datatables-bs5/css/dataTables.bootstrap5.min.css'); ?>
 <?php $dm->get_css('js/plugins/datatables-responsive-bs5/css/responsive.bootstrap5.min.css'); ?>
+<?php $dm->get_css('js/plugins/sweetalert2/sweetalert2.min.css'); ?>
 <?php $dm->get_css('css/dashmix.min.css'); ?>
 
 <div class="content">

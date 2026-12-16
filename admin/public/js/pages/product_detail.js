@@ -237,29 +237,29 @@ Dashmix.onLoad(() => {
       });
 
       if (isCreate == 0) {
+        // Phải thêm sản phẩm xong mới thêm size, vì sanphamsize có khóa ngoại tới sanpham
         $.ajax({
           url: "/QuanLyBanGiay_Php/admin/products/addNewProd",
           type: "POST",
           data: { data: data },
           dataType: "json",
           success: function (response) {
-            if (response.status === "success")
-              window.location.href = "/QuanLyBanGiay_Php/admin/products";
-            else alert("Kiểm tra lại thông tin");
-          },
-        });
-
-        $.ajax({
-          url: "/QuanLyBanGiay_Php/admin/products/addNewSize",
-          type: "POST",
-          data: { oldId: oldId, data: sizeDataArray },
-          success: function (response) {
-            $("#table-div .tensize").each(function () {
-              const $cell = $(this);
-              const selectedText = $cell.find("select option:selected").text();
-              if (selectedText) {
-                $cell.data("prev-value", selectedText);
-              }
+            if (response.status !== "success") {
+              alert("Kiểm tra lại thông tin");
+              return;
+            }
+            $.ajax({
+              url: "/QuanLyBanGiay_Php/admin/products/addNewSize",
+              type: "POST",
+              data: { oldId: oldId, data: sizeDataArray },
+              dataType: "json",
+              success: function () {
+                window.location.href = "/QuanLyBanGiay_Php/admin/products";
+              },
+              error: function () {
+                alert("Đã thêm sản phẩm nhưng lưu size bị lỗi");
+                window.location.href = "/QuanLyBanGiay_Php/admin/products";
+              },
             });
           },
         });
