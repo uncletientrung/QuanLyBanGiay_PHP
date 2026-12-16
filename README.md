@@ -28,6 +28,7 @@
 > 2. Import file `config/quanlybangiay.sql` vào MySQL.
 > 3. Cấu hình thông tin kết nối cơ sở dữ liệu trong file `config/connectdb.php`.
 > 4. Truy cập website thông qua trình duyệt: <a> http://localhost/QuanLyBanGiay_Php </a>
+> 5. Muốn quét QR chuyển khoản (mô phỏng) bằng điện thoại: cài `cloudflared` và chạy `cloudflare/start-tunnel.bat` trước khi đặt hàng.
 
 
 > [!IMPORTANT]

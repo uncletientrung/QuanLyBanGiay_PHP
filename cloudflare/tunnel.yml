@@ -1,0 +1,6 @@
+# Chỉ mở đúng trang xác nhận chuyển khoản ra internet.
+# Mọi thứ khác (phpMyAdmin, trang admin, file .sql, .git...) đều trả về 404.
+ingress:
+  - path: ^/QuanLyBanGiay_Php/bank-transfer$
+    service: http://localhost:80
+  - service: http_status:404

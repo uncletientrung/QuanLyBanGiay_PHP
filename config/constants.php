@@ -18,5 +18,11 @@ define('VIEW_PATH_ADMIN_DIR', APP_ADMIN_PATH_DIR . 'views/');
 
 define('MODEL_PATH_DIR', APP_PATH_DIR . 'models/');
 
+// Thông tin nhận chuyển khoản
+define('BANK_NAME', 'VietcomBank-VCB');
+define('BANK_ACCOUNT', '9999999999');
+define('BANK_OWNER', 'NGUYEN VAN GIAU');
+define('BANK_CONTENT', 'THANH TOAN DON HANG');
+
 define('IMAGE_PATH_DIR', 'public/img/');
 define('NO_IMAGE', 'public/img/no-image3.png');

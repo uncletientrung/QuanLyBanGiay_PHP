@@ -7,6 +7,7 @@ require_once APP_PATH_DIR . 'controllers/SanPhamController.php';
 require_once APP_PATH_DIR . 'controllers/TrackOrderController.php';
 require_once APP_PATH_DIR . 'controllers/AuthController.php';
 require_once APP_PATH_DIR . 'controllers/ContactController.php';
+require_once APP_PATH_DIR . 'controllers/BankTransferController.php';
 $uri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 $uri = str_replace(APP_PATH, '', $uri);
 $uri = trim($uri, '/');
@@ -163,6 +164,12 @@ if ($uri == 'chackout/add-order') {
     }
     $headerData = prepareHeader($conn);
     extract($headerData);
+    // Chuyển khoản thì phải được xác nhận trên trang QR trước
+    $chuyenKhoan = ($_POST['phuongthucthanhtoan'] ?? 2) == 1;
+    if ($chuyenKhoan && !(new BankTransferController())->dungPhien($chackoutController->getCartTotal())) {
+        header('location:' . ROOT_URL . 'chackout');
+        exit;
+    }
     $addOrderStatus = $chackoutController->addOrder();
 
     if ($addOrderStatus) {
@@ -172,6 +179,21 @@ if ($uri == 'chackout/add-order') {
     }
     header('location:' . ROOT_URL . 'track-order');
     exit;
+}
+// Chuyển khoản qua QR
+if ($uri == 'bank-transfer') { // trang mở trên điện thoại, không cần đăng nhập
+    (new BankTransferController())->showPage();
+}
+if ($uri == 'bank-transfer/create') {
+    if (!checkCart($conn)) {
+        header('location:' . ROOT_URL . 'cart');
+        exit;
+    }
+    (new BankTransferController())->create($chackoutController->getCartTotal());
+}
+if ($uri == 'bank-transfer/status') {
+    requireLogin();
+    (new BankTransferController())->status();
 }
 // Cổng thanh toán END
 

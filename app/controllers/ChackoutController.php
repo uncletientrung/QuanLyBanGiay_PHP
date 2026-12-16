@@ -28,6 +28,16 @@ class ChackoutController
         $this->CTDonHangModel = new CTDonHangModel($conn);
         $this->SizeModel = new SizeModel($conn);
     }
+    // Tổng tiền giỏ hàng hiện tại, dùng cho phiên chuyển khoản
+    public function getCartTotal()
+    {
+        $tongtien = 0;
+        foreach ($this->CartModel->getCartsByUserId_Model($_SESSION['user-id']) as $item) {
+            $sp = $this->SanPhamModel->getSpById($item['masp']);
+            $tongtien += $sp['gianhap'] * (1 + $sp['tyleloinhuan'] / 100) * $item['soluong'];
+        }
+        return (int)round($tongtien);
+    }
     public function addOrder()
     {
         $user_id = $_SESSION['user-id'] ?? null;

@@ -151,8 +151,8 @@
                 <label class="form-check-label" for="Transfer-1">Chuyển Khoản</label>
               </div>
               <p class="text-start text-dark">
-                Vui lòng chuyển khoản vào QR hiện lên sau khi nhấn "Đặt Hàng". Sau khi chuyển
-                khoản hệ thống sẽ tự ghi nhận và lên đơn hàng.
+                Vui lòng quét mã QR hiện lên sau khi nhấn "Đặt Hàng" và bấm "Xác nhận thanh toán"
+                trên điện thoại. Hệ thống sẽ tự ghi nhận và lên đơn hàng.
               </p>
             </div>
           </div>
@@ -192,41 +192,28 @@
       </div>
 
       <div class="modal-body pt-2 text-center">
-        <div style="position: relative; display: inline-block;">
-          <img src="https://api.vietqr.io/image/970436-9999999999-compact2.png?amount=&addInfo=DH123"
-            class="rounded-3 border"
-            style="width: 200px;">
-          <div style="
-            position: absolute;
-            bottom: 8px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: white;
-            padding: 3px 8px;
-            border-radius: 5px;
-            font-size: 13px;
-            font-weight: 600;
-            color: red;
-          ">
-            <?= number_format($tongtien) ?> đ
-          </div>
+        <div id="bank-qr" class="rounded-3 border bg-white mx-auto" style="width: 220px;"></div>
+        <div class="small text-danger d-none" id="bank-no-tunnel">
+          Chưa bật cloudflare/start-tunnel.bat nên chưa có mã QR.<br>
+          <a id="bank-local-link" target="_blank" class="fw-bold text-decoration-underline">Mở trang thanh toán trên máy này</a>
         </div>
+        <div class="fw-bold text-danger fs-5 mt-2" id="bank-amount"></div>
         <div class="mt-3 p-2 rounded-3 bg-light small">
           <div class="d-flex justify-content-between mb-1">
             <span class="text-primary">Ngân hàng</span>
-            <strong class="text-primary">VietcomBank-VCB</strong>
+            <strong class="text-primary"><?= BANK_NAME ?></strong>
           </div>
           <div class="d-flex justify-content-between mb-1">
             <span class="text-primary">STK</span>
-            <strong class="text-primary">9999999999</strong>
+            <strong class="text-primary"><?= BANK_ACCOUNT ?></strong>
           </div>
           <div class="d-flex justify-content-between mb-1">
             <span class="text-primary">Chủ TK</span>
-            <strong class="text-primary">NGUYEN VAN GIAU</strong>
+            <strong class="text-primary"><?= BANK_OWNER ?></strong>
           </div>
           <div class="d-flex justify-content-between">
             <span class="text-primary">Nội dung</span>
-            <strong class="text-primary">THANH TOAN DON HANG</strong>
+            <strong class="text-primary"><?= BANK_CONTENT ?></strong>
           </div>
         </div>
       </div>
@@ -234,16 +221,13 @@
       <div class="modal-footer border-0 pt-1">
         <button type="button" class="btn btn-sm btn-outline-secondary px-3"
           data-bs-dismiss="modal">Hủy</button>
-        <button type="button"
-          class="btn btn-sm btn-primary px-4"
-          id="confirmTransfer">
-          Tôi đã chuyển khoản
-        </button>
+        <span class="small text-primary" id="bank-status"></span>
       </div>
 
     </div>
   </div>
 </div>
+<script src="<?= ROOT_URL ?>public/js/qrcode.js"></script>
 <!-- Modal chuyển khoản END-->
 <!-- Show Toast -->
 <?php if (isset($_SESSION['success']) && $_SESSION['success']): ?>
