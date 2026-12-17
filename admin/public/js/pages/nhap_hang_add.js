@@ -180,6 +180,9 @@ Dashmix.onLoad(() => {
                 }
                 else {
                     let inputVal = $(this).val();
+                    if (inputVal.includes('-')) {
+                        Swal.fire('Lỗi', 'Giá phải lớn hơn 0', 'error');
+                    }
                     let rawVal = inputVal.replace(/\D/g, "");
                     let numericVal = parseInt(rawVal) || 0;
                     NhapHangAdd.selectedProducts[key].dongia = numericVal;

@@ -40,9 +40,14 @@ submitBtn.addEventListener("click", function () {
 
 // Tạo phiên chuyển khoản rồi hiện QR
 function openTransferModal() {
-    fetch("bank-transfer/create", { method: "POST" })
+    fetch("bank-transfer/create", { method: "POST", body: new FormData(form) })
         .then((res) => res.json())
         .then((data) => {
+            if (data.loi) { // thiếu địa chỉ hoặc không đủ hàng
+                alert(data.loi);
+                submitBtn.disabled = false;
+                return;
+            }
             const qrBox = document.getElementById("bank-qr");
             qrBox.innerHTML = "";
             if (data.qrUrl) {

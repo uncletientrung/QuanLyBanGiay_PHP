@@ -28,6 +28,17 @@ class Nhap_hang extends Controller
         exit;
     }
 
+    // Phiếu nhập có sản phẩm giá âm, bằng 0 hoặc không phải số
+    private function coGiaSai($products)
+    {
+        foreach ($products as $p) {
+            if (!is_numeric($p['dongia'] ?? null) || $p['dongia'] <= 0) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     public function add()
     {
         // Xử lý POST JSON (tạo phiếu mới từ AJAX)
@@ -42,6 +53,11 @@ class Nhap_hang extends Controller
 
             if (!$ngay || empty($products)) {
                 echo json_encode(['success' => false, 'message' => 'Dữ liệu không hợp lệ']);
+                exit;
+            }
+
+            if ($this->coGiaSai($products)) {
+                echo json_encode(['success' => false, 'message' => 'Giá phải lớn hơn 0']);
                 exit;
             }
 
@@ -144,6 +160,11 @@ class Nhap_hang extends Controller
 
             if (!$mapn || empty($products)) {
                 echo json_encode(['success' => false, 'message' => 'Dữ liệu không hợp lệ']);
+                exit;
+            }
+
+            if ($this->coGiaSai($products)) {
+                echo json_encode(['success' => false, 'message' => 'Giá phải lớn hơn 0']);
                 exit;
             }
 

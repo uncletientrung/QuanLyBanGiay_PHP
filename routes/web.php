@@ -164,6 +164,12 @@ if ($uri == 'chackout/add-order') {
     }
     $headerData = prepareHeader($conn);
     extract($headerData);
+    $loi = $chackoutController->kiemTraDatHang();
+    if ($loi) {
+        $_SESSION['loi-dat-hang'] = $loi;
+        header('location:' . ROOT_URL . 'chackout');
+        exit;
+    }
     // Chuyển khoản thì phải được xác nhận trên trang QR trước
     $chuyenKhoan = ($_POST['phuongthucthanhtoan'] ?? 2) == 1;
     if ($chuyenKhoan && !(new BankTransferController())->dungPhien($chackoutController->getCartTotal())) {
@@ -174,10 +180,11 @@ if ($uri == 'chackout/add-order') {
 
     if ($addOrderStatus) {
         $_SESSION['add-order'] = true;
+        header('location:' . ROOT_URL . 'track-order');
     } else {
-        $_SESSION['add-order'] = false;
+        $_SESSION['loi-dat-hang'] = 'Chưa đặt được hàng, vui lòng thử lại';
+        header('location:' . ROOT_URL . 'chackout');
     }
-    header('location:' . ROOT_URL . 'track-order');
     exit;
 }
 // Chuyển khoản qua QR
@@ -187,6 +194,13 @@ if ($uri == 'bank-transfer') { // trang mở trên điện thoại, không cần
 if ($uri == 'bank-transfer/create') {
     if (!checkCart($conn)) {
         header('location:' . ROOT_URL . 'cart');
+        exit;
+    }
+    // Báo lỗi trước khi khách chuyển tiền
+    $loi = $chackoutController->kiemTraDatHang();
+    if ($loi) {
+        header('Content-Type: application/json');
+        echo json_encode(['loi' => $loi]);
         exit;
     }
     (new BankTransferController())->create($chackoutController->getCartTotal());

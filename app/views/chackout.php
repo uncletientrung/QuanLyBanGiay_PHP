@@ -62,6 +62,10 @@
 <div class="container py-3">
   <div class="container py-3">
     <h1 class="mb-4 text-primary">Thông tin hóa đơn</h1>
+    <?php if (!empty($_SESSION['loi-dat-hang'])): ?>
+      <div class="alert alert-danger fw-bold"><?= htmlspecialchars($_SESSION['loi-dat-hang']) ?></div>
+      <?php unset($_SESSION['loi-dat-hang']); ?>
+    <?php endif; ?>
     <form action="<?= ROOT_URL ?>chackout/add-order" method="POST" id="checkout-form">
       <div class="row g-5">
         <!-- Thông tin người dùng -->
@@ -88,7 +92,7 @@
           </div>
           <hr>
           <div class="form-check my-3">
-            <input class="form-check-input" type="checkbox" id="chackout-address-checkbox">
+            <input class="form-check-input" type="checkbox" id="chackout-address-checkbox" name="giao_dia_chi_khac">
             <label class="form-check-label text-primary" for="Address-1">
               Giao hàng đến 1 địa chỉ khác?</label>
           </div>

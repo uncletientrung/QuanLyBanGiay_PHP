@@ -38,6 +38,32 @@ class ChackoutController
         }
         return (int)round($tongtien);
     }
+    // Địa chỉ giao: địa chỉ khác nếu khách chọn, không thì lấy trong hồ sơ
+    private function getDiaChiGiao($user_id)
+    {
+        $diaChiKhac = trim($_POST['diachi_khac'] ?? '');
+        if ($diaChiKhac !== '' || isset($_POST['giao_dia_chi_khac'])) {
+            return $diaChiKhac;
+        }
+        return trim($this->KhachHangModel->getById($user_id)['diachi'] ?? '');
+    }
+    // Kiểm tra trước khi đặt hàng: trả về câu báo lỗi, null nếu hợp lệ
+    public function kiemTraDatHang()
+    {
+        $user_id = $_SESSION['user-id'];
+        if ($this->getDiaChiGiao($user_id) === '') {
+            return 'Vui lòng nhập địa chỉ giao hàng';
+        }
+        foreach ($this->CartModel->getCartsByUserId_Model($user_id) as $item) {
+            $tonKho = (int)$this->SizeModel->getSoLuongSize($item['masp'], $item['masize']);
+            if ($item['soluong'] > $tonKho) {
+                $tensp = $this->SanPhamModel->getSpById($item['masp'])['tensp'];
+                $tensize = $this->SizeModel->getNameById($item['masize'])['tensize'];
+                return "Số lượng trong kho không đủ: $tensp (size $tensize) chỉ còn $tonKho sản phẩm";
+            }
+        }
+        return null;
+    }
     public function addOrder()
     {
         $user_id = $_SESSION['user-id'] ?? null;
@@ -45,7 +71,6 @@ class ChackoutController
             return false;
         }
 
-        $user = $this->KhachHangModel->getById($user_id); // Lấy user
         $this->carts = $this->CartModel->getCartsByUserId_Model($user_id); // lấy lại giỏ hàng
         if (empty($this->carts)) {
             return false;
@@ -64,8 +89,7 @@ class ChackoutController
                 'tongtien' => $tongtien,
                 'hinhthucthanhtoan' => $pttt == 1 ? "Chuyển khoản" : "Tiền mặt"
             ];
-            $diachi = empty($_POST['diachi_khac']) ? $user['diachi'] : $_POST['diachi_khac'];
-            $madh = $this->DonHangModel->addOrder_Model($user_id, $order_data, $diachi);
+            $madh = $this->DonHangModel->addOrder_Model($user_id, $order_data, $this->getDiaChiGiao($user_id));
             if (!$madh) {
                 $this->DonHangModel->rollBack();
                 return false;

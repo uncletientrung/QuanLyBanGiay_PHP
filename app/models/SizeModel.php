@@ -51,15 +51,15 @@ class SizeModel
         return $stmt->fetchColumn();
     }
 
+    // Trừ kho, trả về false nếu kho không đủ (kể cả khi 2 khách đặt cùng lúc)
     public function updateSoLuongSanPhamSize_Model($maSP, $maSize, $soLuongTru)
     {
-        $soLuongHienTai = $this->getSoLuongSize($maSP, $maSize);
-        $soLuongSauTru = $soLuongHienTai - $soLuongTru;
         $sql = "UPDATE sanphamsize 
-            SET soluong = ? 
-            WHERE masp = ? AND masize = ?";
+            SET soluong = soluong - ? 
+            WHERE masp = ? AND masize = ? AND soluong >= ?";
         $stmt = $this->conn->prepare($sql);
-        return $stmt->execute([$soLuongSauTru, $maSP, $maSize]);
+        $stmt->execute([$soLuongTru, $maSP, $maSize, $soLuongTru]);
+        return $stmt->rowCount() > 0;
     }
 
     public function hoanSoLuongSanPhamSize_Model($maSP, $maSize, $soLuongHoan)
