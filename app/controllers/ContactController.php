@@ -47,13 +47,13 @@ class ContactController
             $mail->isSMTP();
             $mail->Host = 'smtp.gmail.com';
             $mail->SMTPAuth = true;
-            $mail->Username = 'thihachcf@gmail.com'; // email người gửi
-            $mail->Password = 'ejph lznl yseg rpir'; // app password
+            $mail->Username = 'dathachcf@gmail.com'; // email người gửi
+            $mail->Password = 'zlwq qfot rwmz xaib'; 
             $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
             $mail->Port = 587;
             $mail->CharSet = 'UTF-8';
 
-            $mail->setFrom('thihachcf@gmail.com', 'Shoes Galaxy'); // set người gửi
+            $mail->setFrom('dathachcf@gmail.com', 'Shoes Galaxy'); // set người gửi
             $mail->addAddress('dathachcf@gmail.com'); // người nhận
             $mail->addReplyTo($emailInput, $userInput); // Nhấn reply thì trả lời mail của khách hàng chứ k phải người gửi
 

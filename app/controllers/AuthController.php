@@ -58,6 +58,13 @@ class AuthController
         }
         // So sánh mật khẩu 
         if ($khachhang['matkhau'] === $password) {
+            if ($khachhang['trangthai'] != 1) {
+                echo json_encode([
+                    'success' => false,
+                    'errors' => ['general' => "Tài khoản của bạn đã bị khóa, vui lòng liên hệ cửa hàng"]
+                ]);
+                exit;
+            }
             $_SESSION['user']    = $khachhang;
             $_SESSION['user-id'] = $khachhang['makh'];
             $this->gioHangController->mergeCartAfterLogin($khachhang['makh']);

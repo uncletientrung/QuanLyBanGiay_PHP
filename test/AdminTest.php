@@ -122,10 +122,20 @@ class AdminTest extends TestCase
         ])->json();
         $this->bang(true, $ketQua['success'], 'Khóa tài khoản');
 
-        $dangNhapLai = (new TrinhDuyet())->post('login', [
+        $web = new TrinhDuyet();
+        $dangNhapLai = $web->post('login', [
             'login' => 1, 'userEmail' => $khach['email'], 'password' => $khach['matkhau'],
         ])->json();
         $this->bang(false, $dangNhapLai['success'], 'Khách bị khóa đăng nhập lại');
+        $this->chua('Tài khoản của bạn đã bị khóa', $dangNhapLai['errors']['general'] ?? '', 'Thông báo lỗi');
+        $web->get('account');
+        $this->chua('account/login', $web->location, 'Khách bị khóa mở trang tài khoản phải về trang đăng nhập');
+
+        // Sai mật khẩu thì không cho biết tài khoản đang bị khóa
+        $saiMatKhau = $web->post('login', [
+            'login' => 1, 'userEmail' => $khach['email'], 'password' => 'saimatkhau',
+        ])->json();
+        $this->bang(['password' => 'Mật khẩu không đúng'], $saiMatKhau['errors'], 'Thông báo khi sai mật khẩu');
     }
 
     /** Khách truy cập trái phép trang Admin */
